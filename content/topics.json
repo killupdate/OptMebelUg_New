@@ -223,5 +223,14 @@
     "slug": "proizvodstvo-yug-rossii",
     "priority": "P2",
     "demandVerified": false
+  },
+  {
+    "id": "kb26",
+    "cluster": "marketplaces",
+    "clusterTitle": "Продажи на маркетплейсах",
+    "question": "Как рассчитать прибыль с единицы мебели на маркетплейсе?",
+    "slug": "ekonomika-prodazhi-mebeli",
+    "priority": "P1",
+    "demandVerified": true
   }
 ]

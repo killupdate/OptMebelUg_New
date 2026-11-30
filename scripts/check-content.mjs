@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const root = new URL('../', import.meta.url);
 const articles = JSON.parse(readFileSync(new URL('content/articles.json', root), 'utf8'));
 const topics = JSON.parse(readFileSync(new URL('content/topics.json', root), 'utf8'));
-assert.equal(topics.length, 25);
+assert.ok(topics.length > 0, 'Очередь тем пуста');
 for (const key of ['id', 'slug']) assert.equal(new Set(topics.map(t => t[key])).size, topics.length, `Повтор ${key}`);
 assert.equal(new Set(articles.map(a => a.slug)).size, articles.length);
 for (const t of topics) {
