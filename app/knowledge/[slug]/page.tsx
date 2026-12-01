@@ -41,6 +41,8 @@ export default async function ArticlePage({ params }: Props) {
         <p className={styles.eyebrow}>{getTopic(article.slug)?.clusterTitle}</p>
         <h1>{article.title}</h1>
         <p className={styles.intro}>{article.intro}</p>
+        <p>Приглашаем на <Link href="/">сайт «ОПТ МЕБЕЛЬ ЮГ»</Link>: познакомьтесь с нашим производством и условиями оптового сотрудничества.</p>
+        <p><a href="https://t.me/+gaG54XczoY40ZGVi">Перейти в наш Telegram-канал ↗</a></p>
         <p className={styles.meta}>Редакция ОПТ МЕБЕЛЬ ЮГ · Обновлено <time dateTime={article.updatedAt}>{article.updatedAt.split('-').reverse().join('.')}</time></p>
       </header>
       <nav className={styles.contents} aria-label="Содержание"><strong>В этом материале</strong><ol>{article.sections.map((section, i) => <li key={section.heading}><a href={`#section-${i + 1}`}>{section.heading}</a></li>)}</ol></nav>
