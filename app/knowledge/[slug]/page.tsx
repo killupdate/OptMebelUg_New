@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { articles, getArticle, getTopic, jsonLd, siteUrl, telegramHref } from '@/lib/knowledge';
 import styles from '../styles.module.css';
@@ -35,7 +36,7 @@ export default async function ArticlePage({ params }: Props) {
   };
   return <main className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-    <nav className={styles.nav} aria-label="Навигация"><Link href="/">ОПТ МЕБЕЛЬ ЮГ</Link><Link href="/knowledge">← Все материалы</Link></nav>
+    <nav className={styles.nav} aria-label="Навигация"><Link href="/" className={styles.brand}><Image src="/images/logo.webp" alt="" width={38} height={32} unoptimized />ОПТ МЕБЕЛЬ ЮГ</Link><Link href="/knowledge">← Все материалы</Link></nav>
     <article className={styles.article}>
       <header className={styles.articleHero}>
         <p className={styles.eyebrow}>{getTopic(article.slug)?.clusterTitle}</p>
