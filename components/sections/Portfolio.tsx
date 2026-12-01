@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y } from "swiper/modules";
@@ -93,12 +93,27 @@ function TrendCarousel({
 }) {
   const swiperRef = useRef<SwiperType | null>(null);
 
+  // Swiper needs one more slide than the number visible for a loop.
+  const nonLoopWidth = slides.length === 2 ? 640 : slides.length === 3 ? 1024 : null;
+  const subscribeToLoopWidth = useCallback((onChange: () => void) => {
+    if (nonLoopWidth === null) return () => {};
+    const media = window.matchMedia(`(min-width: ${nonLoopWidth}px)`);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [nonLoopWidth]);
+  const loop = useSyncExternalStore(
+    subscribeToLoopWidth,
+    () => slides.length >= 2 && (nonLoopWidth === null
+      || !window.matchMedia(`(min-width: ${nonLoopWidth}px)`).matches),
+    () => slides.length >= 4,
+  );
+
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
   const syncNavState = (s: SwiperType) => {
-    setCanPrev(!s.isBeginning);
-    setCanNext(!s.isEnd);
+    setCanPrev(!s.isLocked && (s.params.loop || !s.isBeginning));
+    setCanNext(!s.isLocked && (s.params.loop || !s.isEnd));
   };
 
   const delay = String((index % 3) + 1); // 1..3 волна
@@ -118,13 +133,19 @@ function TrendCarousel({
       <div className="relative mt-5 overflow-visible">
         <div className="swiper-clip">
           <Swiper
+            key={String(loop)}
             modules={[A11y]}
+            loop={loop}
+            slidesPerGroup={1}
+            loopAddBlankSlides={false}
             onSwiper={(s) => {
               swiperRef.current = s;
               syncNavState(s);
             }}
             onSlideChange={syncNavState}
             onResize={syncNavState}
+            onLock={syncNavState}
+            onUnlock={syncNavState}
             slidesPerView={1}
             spaceBetween={14}
             watchOverflow
